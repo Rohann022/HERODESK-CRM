@@ -1,0 +1,66 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum LeadStatus {
+  NEW
+  IN_PROGRESS
+  QUALIFIED
+  CLOSED
+}
+
+enum BudgetRange {
+  UNDER_25K
+  FROM_25K_TO_50K
+  FROM_50K_TO_100K
+  ABOVE_100K
+}
+
+enum LeadSource {
+  WEBSITE
+  REFERRAL
+  INSTAGRAM
+  LINKEDIN
+}
+
+model Admin {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  password  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Lead {
+  id      String      @id @default(cuid())
+  name    String
+  email   String
+  phone   String?
+  company String?
+  budget  BudgetRange
+  message String
+
+  source LeadSource @default(WEBSITE)
+  status LeadStatus @default(NEW)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  activities ActivityLog[]
+}
+
+model ActivityLog {
+  id     String @id @default(cuid())
+  action String
+
+  leadId String
+  lead   Lead   @relation(fields: [leadId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+}

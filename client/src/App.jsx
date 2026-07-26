@@ -10,40 +10,35 @@ import NotFound from "./pages/NotFound";
 
 import ProtectedRoute from "./components/common/ProtectedRoute";
 import Leads from "./pages/Leads";
+import { Toaster } from "react-hot-toast";
 
 function App() {
   return (
-    <Routes>
-      {/* Public Website */}
-      <Route element={<MainLayout />}>
-        <Route path="/" element={<Home />} />
-        <Route path="/login" element={<Login />} />
-      </Route>
+    <>
+      <Toaster position="top-right" />
 
-      {/* Protected Dashboard */}
-      <Route
-        path="/dashboard"
-        element={
-          <ProtectedRoute>
-            <DashboardLayout>
-              <Dashboard />
-            </DashboardLayout>
-          </ProtectedRoute>
-        }
-      />
-      <Route
-  path="/leads"
-  element={
-    <ProtectedRoute>
-      <DashboardLayout>
-        <Leads />
-      </DashboardLayout>
-    </ProtectedRoute>
-  }
-/>
+      <Routes>
+        {/* Public Website */}
+        <Route element={<MainLayout />}>
+          <Route path="/" element={<Home />} />
+          <Route path="/login" element={<Login />} />
+        </Route>
 
-      <Route path="*" element={<NotFound />} />
-    </Routes>
+        {/* Protected Dashboard */}
+        <Route
+          path="/dashboard"
+          element={
+            <ProtectedRoute>
+              <DashboardLayout>
+                <Dashboard />
+              </DashboardLayout>
+            </ProtectedRoute>
+          }
+        />
+
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </>
   );
 }
 

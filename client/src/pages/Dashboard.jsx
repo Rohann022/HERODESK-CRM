@@ -72,9 +72,9 @@ const Dashboard = () => {
       <StatsChart leads={leads}/>
 
       <LeadTable
-        leads={leads}
-        refresh={fetchLeads}
-      />
+  leads={leads}
+  refresh={fetchLeads}
+/>
 
     </>
 

@@ -1,157 +1,231 @@
 # HeroDesk CRM
 
-A modern Full Stack CRM (Customer Relationship Management) application built with React, Node.js, Express, Prisma, and PostgreSQL.
+HeroDesk CRM is a Full Stack Customer Relationship Management (CRM) application that enables businesses to collect leads through a public landing page and manage them through a secure admin dashboard.
 
-The application allows businesses to collect leads from a public website and manage them through a secure admin dashboard.
+The project is built using React, Node.js, Express.js, Prisma ORM, and PostgreSQL, with JWT-based authentication for secure access.
 
 ---
 
-## Live Demo
+# Live Demo
 
-Frontend (Vercel)
+### Frontend (Vercel)
 
 https://YOUR-VERCEL-LINK.vercel.app
 
-Backend (Render)
+### Backend (Render)
 
 https://herodesk-crm-backend.onrender.com
 
-GitHub Repository
+### GitHub Repository
 
 https://github.com/Rohann022/HERODESK-CRM
 
 ---
 
-## Features
+# Features
 
-### Public Website
+## Public Website
 
-- Responsive landing page
-- Hero section
-- Services section
-- Why Choose Us section
-- Contact form
-- Lead submission
+- Modern responsive landing page
+- Hero Section
+- Services Section
+- Why Choose Us Section
+- Contact Form
+- Lead Generation Form
 
-### Admin Dashboard
+## Admin Dashboard
 
-- Secure JWT Login
+- Secure Admin Login
+- JWT Authentication
 - Protected Routes
+- Dashboard Overview
 - Dashboard Statistics
 - Lead Management
+- Responsive Admin Panel
+
+## Lead Management
+
 - View all leads
+- Create new leads from landing page
 - Update lead status
 - Delete leads
-- Responsive UI
+- Activity logging
 
----
-
-## Dashboard Features
+## Dashboard Analytics
 
 - Total Leads
 - New Leads
 - Qualified Leads
 - Closed Leads
-- Status Chart
-- Lead Table
+- Statistics Chart
 
 ---
 
-## Authentication
+# Tech Stack
 
-- JWT Authentication
-- Protected Dashboard Routes
-- Login using Admin Credentials
-- Logout functionality
-- Token stored in Local Storage
-
----
-
-## Tech Stack
-
-### Frontend
+## Frontend
 
 - React
 - Vite
 - React Router
 - Axios
 - Tailwind CSS v4
-- React Hot Toast
 - Recharts
+- React Hot Toast
 - React Icons
 
-### Backend
+## Backend
 
 - Node.js
 - Express.js
 - Prisma ORM
 - PostgreSQL (Neon)
-- JWT
-- Zod Validation
+- JWT Authentication
 - Bcrypt
-
-### Deployment
-
-Frontend
-
-- Vercel
-
-Backend
-
-- Render
-
-Database
-
-- Neon PostgreSQL
+- Zod Validation
 
 ---
 
-## Folder Structure
+# Database
+
+PostgreSQL hosted on Neon
+
+Database Models
+
+- Admin
+- Lead
+- ActivityLog
+
+---
+
+# Authentication
+
+- JWT Login
+- Protected Routes
+- Token stored in Local Storage
+- Logout Support
+
+---
+
+# API Endpoints
+
+## Authentication
+
+### Login
 
 ```
-client/
-server/
+POST /api/auth/login
 ```
 
 ---
 
-## Installation
+## Leads
 
-### Clone Repository
+### Get All Leads
+
+```
+GET /api/leads
+```
+
+### Create Lead
+
+```
+POST /api/leads
+```
+
+### Update Lead Status
+
+```
+PATCH /api/leads/:id
+```
+
+### Delete Lead
+
+```
+DELETE /api/leads/:id
+```
+
+### Dashboard Statistics
+
+```
+GET /api/leads/stats
+```
+
+---
+
+# Project Structure
+
+```
+HERODESK-CRM
+
+│
+├── client
+│   ├── src
+│   ├── public
+│   ├── package.json
+│   └── vite.config.js
+│
+├── server
+│   ├── controllers
+│   ├── middleware
+│   ├── prisma
+│   ├── routes
+│   ├── validations
+│   ├── package.json
+│   └── server.js
+│
+└── README.md
+```
+
+---
+
+# Installation
+
+## Clone Repository
 
 ```bash
 git clone https://github.com/Rohann022/HERODESK-CRM.git
 ```
 
-### Install Client
+---
+
+## Client Setup
 
 ```bash
 cd client
-npm install
-npm run dev
-```
 
-### Install Server
-
-```bash
-cd server
 npm install
+
 npm run dev
 ```
 
 ---
 
-## Environment Variables
+## Server Setup
 
-### Server (.env)
+```bash
+cd server
+
+npm install
+
+npm run dev
+```
+
+---
+
+# Environment Variables
+
+## Server (.env)
 
 ```env
-DATABASE_URL=your_database_url
-JWT_SECRET=your_secret_key
+DATABASE_URL=YOUR_DATABASE_URL
+
+JWT_SECRET=YOUR_SECRET
+
 PORT=5000
 ```
 
-### Client (.env)
+## Client (.env)
 
 ```env
 VITE_API_URL=https://herodesk-crm-backend.onrender.com/api
@@ -159,51 +233,11 @@ VITE_API_URL=https://herodesk-crm-backend.onrender.com/api
 
 ---
 
-## API Endpoints
+# Admin Credentials
 
-### Authentication
+Use the admin credentials created during database seeding.
 
-POST
-
-```
-/api/auth/login
-```
-
-### Leads
-
-GET
-
-```
-/api/leads
-```
-
-POST
-
-```
-/api/leads
-```
-
-PATCH
-
-```
-/api/leads/:id
-```
-
-DELETE
-
-```
-/api/leads/:id
-```
-
-GET
-
-```
-/api/leads/stats
-```
-
----
-
-## Admin Credentials
+Example
 
 Email
 
@@ -214,50 +248,71 @@ admin@example.com
 Password
 
 ```
-your_admin_password
+********
 ```
-
-Replace with your seeded credentials.
 
 ---
 
-## Features Implemented
+# Deployment
 
-- Public Landing Page
-- Contact Form
-- Lead Creation
-- JWT Login
+## Frontend
+
+- Vercel
+
+## Backend
+
+- Render
+
+## Database
+
+- Neon PostgreSQL
+
+---
+
+# Features Implemented
+
+- Responsive Landing Page
+- Lead Collection Form
+- JWT Authentication
 - Protected Dashboard
 - Dashboard Statistics
 - Lead Management
+- View Leads
 - Update Lead Status
 - Delete Lead
+- Activity Logs
 - Prisma ORM
 - PostgreSQL Database
-- API Validation using Zod
-- Activity Logging
-- Responsive Design
-- Deployment on Vercel & Render
+- Zod Validation
+- Vercel Deployment
+- Render Deployment
 
 ---
 
-## Future Improvements
+# Future Improvements
 
-- Search and Filter Leads
+- Search Leads
+- Filter Leads
 - Pagination
-- Admin Profile
+- Lead Notes
+- Export Leads (CSV / Excel)
 - Multiple Admin Roles
 - Email Notifications
-- Lead Notes
-- Export Leads to CSV
-- Dark/Light Theme
+- Profile Management
+- Dark Mode
 
 ---
 
-## Author
+# Author
 
-Rohan
+**Rohan**
 
 GitHub
 
 https://github.com/Rohann022
+
+---
+
+# License
+
+This project was developed for learning and assessment purposes.

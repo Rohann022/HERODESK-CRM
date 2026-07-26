@@ -1,4 +1,5 @@
 import { Routes, Route } from "react-router-dom";
+import { Toaster } from "react-hot-toast";
 
 import MainLayout from "./layouts/MainLayout";
 import DashboardLayout from "./layouts/DashboardLayout";
@@ -6,11 +7,10 @@ import DashboardLayout from "./layouts/DashboardLayout";
 import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
+import Leads from "./pages/Leads";
 import NotFound from "./pages/NotFound";
 
 import ProtectedRoute from "./components/common/ProtectedRoute";
-import Leads from "./pages/Leads";
-import { Toaster } from "react-hot-toast";
 
 function App() {
   return (
@@ -18,13 +18,19 @@ function App() {
       <Toaster position="top-right" />
 
       <Routes>
-        {/* Public Website */}
+
+        {/* Public */}
+
         <Route element={<MainLayout />}>
+
           <Route path="/" element={<Home />} />
+
           <Route path="/login" element={<Login />} />
+
         </Route>
 
-        {/* Protected Dashboard */}
+        {/* Dashboard */}
+
         <Route
           path="/dashboard"
           element={
@@ -36,7 +42,24 @@ function App() {
           }
         />
 
-        <Route path="*" element={<NotFound />} />
+        {/* Leads */}
+
+        <Route
+          path="/leads"
+          element={
+            <ProtectedRoute>
+              <DashboardLayout>
+                <Leads />
+              </DashboardLayout>
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="*"
+          element={<NotFound />}
+        />
+
       </Routes>
     </>
   );

@@ -2,8 +2,6 @@ import { useEffect, useState } from "react";
 import API from "../api/axios";
 
 import DashboardCards from "../components/dashboard/DashboardCards";
-import SearchBar from "../components/dashboard/SearchBar";
-import LeadTable from "../components/dashboard/LeadTable";
 import StatsChart from "../components/dashboard/StatsChart";
 
 const Dashboard = () => {
@@ -11,29 +9,29 @@ const Dashboard = () => {
   const [leads, setLeads] = useState([]);
 
   const [stats, setStats] = useState({
-    total:0,
-    newLeads:0,
-    qualified:0,
-    closed:0
+    total: 0,
+    newLeads: 0,
+    qualified: 0,
+    closed: 0,
   });
 
-  useEffect(()=>{
-
-    fetchLeads();
+  useEffect(() => {
 
     fetchStats();
 
-  },[]);
+    fetchLeads();
 
-  const fetchLeads = async()=>{
+  }, []);
 
-    try{
+  const fetchLeads = async () => {
+
+    try {
 
       const res = await API.get("/leads");
 
       setLeads(res.data.data);
 
-    }catch(err){
+    } catch (err) {
 
       console.log(err);
 
@@ -41,15 +39,15 @@ const Dashboard = () => {
 
   };
 
-  const fetchStats = async()=>{
+  const fetchStats = async () => {
 
-    try{
+    try {
 
       const res = await API.get("/leads/stats");
 
       setStats(res.data);
 
-    }catch(err){
+    } catch (err) {
 
       console.log(err);
 
@@ -65,16 +63,9 @@ const Dashboard = () => {
         Dashboard
       </h1>
 
-      <DashboardCards stats={stats}/>
+      <DashboardCards stats={stats} />
 
-      <SearchBar/>
-
-      <StatsChart leads={leads}/>
-
-      <LeadTable
-  leads={leads}
-  refresh={fetchLeads}
-/>
+      <StatsChart leads={leads} />
 
     </>
 
